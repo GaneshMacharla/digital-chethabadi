@@ -102,10 +102,24 @@ export default function HomePage() {
           </p>
           <p className="mt-3">
             <Link
+              href="/about"
+              className="underline decoration-amber-500/40 underline-offset-4 hover:text-amber-200"
+            >
+              About &amp; Articles
+            </Link>
+            <span className="mx-2 text-amber-500/40">•</span>
+            <Link
               href="/privacy"
               className="underline decoration-amber-500/40 underline-offset-4 hover:text-amber-200"
             >
               Privacy Policy
+            </Link>
+            <span className="mx-2 text-amber-500/40">•</span>
+            <Link
+              href="/terms"
+              className="underline decoration-amber-500/40 underline-offset-4 hover:text-amber-200"
+            >
+              Terms &amp; Conditions
             </Link>
           </p>
         </footer>
