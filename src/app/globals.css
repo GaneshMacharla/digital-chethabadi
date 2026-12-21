@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-display), Georgia, serif;
+  --font-sans: var(--font-body), Arial, sans-serif;
+  --font-mono: var(--font-mono), monospace;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverseSlow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes spinTurbo {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.06);
+  }
+  to {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes spinReverseTurbo {
+  from {
+    transform: rotate(360deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(0.95);
+  }
+  to {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes flicker {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1) rotate(-2deg);
+    filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.8));
+  }
+  35% {
+    opacity: 0.84;
+    transform: scale(1.1) rotate(3deg);
+    filter: drop-shadow(0 0 18px rgba(249, 115, 22, 0.9));
+  }
+  70% {
+    opacity: 0.94;
+    transform: scale(0.95) rotate(-1deg);
+    filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.7));
+  }
+}
+
+@keyframes ritualShake {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  15% {
+    transform: translate(-5px, 3px) rotate(-0.9deg);
+  }
+  30% {
+    transform: translate(6px, -4px) rotate(1deg);
+  }
+  45% {
+    transform: translate(-6px, -2px) rotate(-0.7deg);
+  }
+  60% {
+    transform: translate(5px, 4px) rotate(0.8deg);
+  }
+  75% {
+    transform: translate(-4px, 3px) rotate(-0.5deg);
+  }
+}
+
+@keyframes sparkPop {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.65);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -165%) scale(1.3);
+  }
+}
+
+@keyframes stampSlam {
+  0% {
+    opacity: 0;
+    transform: scale(2.4) rotate(-26deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-11deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-12deg);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.85);
+  }
+  35% {
+    opacity: 0.22;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-70px) scale(1.5);
+  }
+}
+
+@keyframes progressFill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 42s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spinReverseSlow 28s linear infinite;
+}
+
+.animate-spin-turbo {
+  animation: spinTurbo 2s linear infinite;
+}
+
+.animate-spin-reverse-turbo {
+  animation: spinReverseTurbo 1.5s linear infinite;
+}
+
+.animate-flicker {
+  animation: flicker 1.9s ease-in-out infinite;
+}
+
+.animate-ritual-shake {
+  animation: ritualShake 0.22s linear infinite;
+}
+
+.animate-spark-pop {
+  animation: sparkPop 0.7s ease-out forwards;
+}
+
+.animate-stamp-slam {
+  animation: stampSlam 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-marquee {
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-smoke-rise {
+  animation: smokeRise 5.5s ease-out infinite;
+}
+
+.animate-progress-curse {
+  animation: progressFill 3.2s linear forwards;
+}
+
+.animate-progress-dishti {
+  animation: progressFill 1.9s linear forwards;
+}
+
+.brass-frame {
+  box-shadow:
+    inset 0 1px 0 rgba(253, 224, 71, 0.28),
+    inset 0 -1px 0 rgba(127, 29, 29, 0.45),
+    0 25px 60px -15px rgba(0, 0, 0, 0.85),
+    0 0 40px -12px rgba(220, 38, 38, 0.32);
+}
+
+.glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(24, 13, 16, 0.86) 0%,
+    rgba(12, 7, 9, 0.92) 100%
+  );
+  backdrop-filter: blur(16px);
+  box-shadow:
+    inset 0 1px 0 rgba(251, 191, 36, 0.14),
+    0 18px 40px -20px rgba(0, 0, 0, 0.9);
+}
+
+body {
+  background-color: #090406;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(185, 28, 28, 0.28), transparent 65%),
+    radial-gradient(circle at 12% 30%, rgba(217, 119, 6, 0.13), transparent 40%),
+    radial-gradient(circle at 88% 25%, rgba(220, 38, 38, 0.14), transparent 42%),
+    radial-gradient(ellipse 70% 45% at 50% 110%, rgba(127, 29, 29, 0.24), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Subtle dot pattern */
+.bg-sacred-grid {
+  background-image: radial-gradient(rgba(251, 191, 36, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
