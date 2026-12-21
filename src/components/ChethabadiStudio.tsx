@@ -32,6 +32,7 @@ import {
   type PropId,
   type SampleTarget,
 } from "@/lib/chethabadi-data";
+import { DEEPAM_URL, propArtUrl } from "@/lib/prop-art";
 import { exportChethabadiPng } from "@/lib/export-canvas";
 import {
   clearSessionImage,
@@ -538,18 +539,22 @@ export function ChethabadiStudio() {
         {/* LEFT: Theatrical Altar Pedestal */}
         <div className="flex flex-col items-center lg:col-span-7">
           <div
-            className={`brass-frame relative w-full max-w-[600px] rounded-[2rem] border-2 p-3 transition-all duration-300 sm:p-4 ${
+            className={`brass-frame muggu-floor relative w-full max-w-[600px] rounded-md border-[3px] p-6 transition-all duration-300 sm:p-8 ${
               status === "blessed"
-                ? "border-emerald-400/75 bg-gradient-to-b from-emerald-950/60 to-zinc-950"
+                ? "border-[#d4a514]"
                 : sequence === "curse"
-                  ? "animate-ritual-shake border-red-500 bg-gradient-to-b from-red-950/80 to-zinc-950"
-                  : "border-amber-500/45 bg-gradient-to-b from-[#201012] via-[#12090b] to-[#0a0507]"
+                  ? "animate-ritual-shake border-[#c1121f]"
+                  : "border-[#b8860b]"
             }`}
           >
-            <span className="pointer-events-none absolute top-2.5 left-2.5 h-2.5 w-2.5 rounded-full bg-amber-300/70" />
-            <span className="pointer-events-none absolute top-2.5 right-2.5 h-2.5 w-2.5 rounded-full bg-amber-300/70" />
-            <span className="pointer-events-none absolute bottom-2.5 left-2.5 h-2.5 w-2.5 rounded-full bg-amber-300/70" />
-            <span className="pointer-events-none absolute right-2.5 bottom-2.5 h-2.5 w-2.5 rounded-full bg-amber-300/70" />
+            <div className="pasupu-kumkuma pointer-events-none absolute inset-x-0 top-0 h-1.5 opacity-90" />
+            <div className="pasupu-kumkuma pointer-events-none absolute inset-x-0 bottom-0 h-1.5 opacity-90" />
+            {["top-2.5 left-2.5", "top-2.5 right-2.5", "bottom-2.5 left-2.5", "bottom-2.5 right-2.5"].map((pos) => (
+              <span
+                key={pos}
+                className={`pointer-events-none absolute ${pos} h-4 w-4 rounded-full bg-[radial-gradient(circle_at_40%_35%,#ff3b4a,#c1121f_60%,#6b0710)] shadow-[0_0_0_3px_rgba(212,165,20,0.85)]`}
+              />
+            ))}
 
             <div className="pointer-events-none absolute -top-10 left-8 h-24 w-24 rounded-full bg-amber-100/10 blur-2xl animate-smoke-rise" />
             <div
@@ -557,15 +562,23 @@ export function ChethabadiStudio() {
               style={{ animationDelay: "2.4s" }}
             />
 
-            <div className="pointer-events-none absolute -top-4 left-3 z-20 text-3xl animate-flicker sm:text-4xl">
-              🪔
-            </div>
-            <div
-              className="pointer-events-none absolute -top-4 right-3 z-20 text-3xl animate-flicker sm:text-4xl"
-              style={{ animationDelay: "0.7s" }}
-            >
-              🪔
-            </div>
+            {[
+              "-top-9 -left-5",
+              "-top-9 -right-5",
+              "-bottom-8 -left-5",
+              "-bottom-8 -right-5",
+            ].map((pos, idx) => (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                key={pos}
+                src={DEEPAM_URL}
+                alt=""
+                aria-hidden="true"
+                draggable={false}
+                style={{ animationDelay: `${idx * 0.4}s` }}
+                className={`pointer-events-none absolute ${pos} z-20 h-14 w-14 animate-lamp sm:h-16 sm:w-16`}
+              />
+            ))}
 
             <div
               ref={stageRef}
@@ -576,7 +589,7 @@ export function ChethabadiStudio() {
               }}
               onDragLeave={() => setIsDraggingFile(false)}
               onDrop={handleDropFile}
-              className={`relative aspect-square w-full cursor-crosshair overflow-hidden rounded-2xl border border-amber-500/25 bg-zinc-950 select-none ${
+              className={`relative aspect-square w-full cursor-crosshair overflow-hidden rounded-sm border-2 border-[#f5efe0]/50 bg-zinc-950 shadow-[0_0_0_6px_rgba(36,23,14,0.9),0_0_0_8px_rgba(245,239,224,0.35)] select-none ${
                 isDraggingFile ? "ring-4 ring-amber-400" : ""
               }`}
             >
@@ -616,14 +629,20 @@ export function ChethabadiStudio() {
                     style={{
                       left: `${item.x}%`,
                       top: `${item.y}%`,
-                      fontSize: `${Math.round(def.defaultSize * item.scale)}px`,
+                      width: `${Math.round(def.defaultSize * item.scale * 1.3)}px`,
                       transform: `translate(-50%, -50%) rotate(${item.rotation}deg)`,
                     }}
-                    className={`group absolute z-10 cursor-grab touch-none leading-none drop-shadow-[0_6px_14px_rgba(0,0,0,0.85)] active:cursor-grabbing ${
+                    className={`group absolute z-10 aspect-square cursor-grab touch-none leading-none drop-shadow-[0_8px_10px_rgba(0,0,0,0.8)] active:cursor-grabbing ${
                       sequence === "curse" ? "animate-pulse" : ""
                     }`}
                   >
-                    <span>{def.emoji}</span>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={propArtUrl(def.id)}
+                      alt={def.label}
+                      draggable={false}
+                      className="pointer-events-none h-full w-full"
+                    />
                     <button
                       type="button"
                       onClick={(e) => removeProp(e, item.uid)}
@@ -648,13 +667,13 @@ export function ChethabadiStudio() {
 
               {status !== "idle" && sequence === "none" && (
                 <div
-                  className={`pointer-events-none absolute top-6 right-5 z-20 -rotate-12 animate-stamp-slam rounded-xl border-4 px-4 py-2 text-center shadow-2xl backdrop-blur-sm ${
+                  className={`pointer-events-none absolute top-6 right-5 z-20 -rotate-12 animate-stamp-slam rounded-md border-[5px] border-double px-4 py-2 text-center mix-blend-screen ${
                     status === "blessed"
-                      ? "border-emerald-400 bg-emerald-950/90 text-emerald-200"
-                      : "border-red-500 bg-red-950/90 text-red-100"
+                      ? "border-[#facc15] text-[#facc15]"
+                      : "border-[#ff2a3a] text-[#ff2a3a]"
                   }`}
                 >
-                  <div className="font-mono text-sm font-black tracking-[0.18em] sm:text-base">
+                  <div className="text-lg tracking-[0.12em] sm:text-2xl" style={{ fontFamily: "var(--font-display)" }}>
                     {status === "blessed" ? "SAFE GA UNNAV" : "CHETHABADI DONE"}
                   </div>
                 </div>
@@ -668,10 +687,14 @@ export function ChethabadiStudio() {
                       : "bg-red-950/55"
                   }`}
                 >
-                  <div className="mb-3 text-6xl drop-shadow-[0_0_24px_rgba(251,191,36,0.9)] animate-bounce">
-                    {sequence === "dishti" ? "✨" : "🔥"}
-                  </div>
-                  <div className="w-full max-w-sm rounded-2xl border border-amber-400/55 bg-zinc-950/92 px-5 py-4 shadow-2xl">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={sequence === "dishti" ? DEEPAM_URL : propArtUrl("camphor")}
+                    alt=""
+                    aria-hidden="true"
+                    className="mb-2 h-24 w-24 animate-lamp"
+                  />
+                  <div className="w-full max-w-sm rounded-sm border border-[#d4a514]/60 bg-[#140c07]/92 px-5 py-4 shadow-2xl">
                     <div
                       className={`font-mono text-[11px] font-bold tracking-[0.22em] uppercase ${
                         sequence === "dishti"
@@ -713,13 +736,12 @@ export function ChethabadiStudio() {
 
               {placedProps.length === 0 && sequence === "none" && (
                 <div className="pointer-events-none absolute bottom-3 left-1/2 z-20 -translate-x-1/2 rounded-full border border-amber-400/45 bg-zinc-950/85 px-4 py-1.5 text-xs font-bold whitespace-nowrap text-amber-200 shadow-lg backdrop-blur-sm">
-                  Click anywhere to stamp {selectedProp.emoji}{" "}
-                  {selectedProp.label}
+                  Photo meeda click chesi {selectedProp.label} pettu
                 </div>
               )}
             </div>
 
-            <div className="mt-3.5 rounded-2xl border border-amber-500/20 bg-zinc-950/85 px-4 py-3 text-center">
+            <div className="mt-5 rounded-sm border border-[#f5efe0]/25 bg-[#140c07]/90 px-4 py-3 text-center">
               <div className="font-mono text-[10px] font-bold tracking-[0.24em] text-amber-400/85 uppercase">
                 {status === "blessed"
                   ? "Safe Status"
@@ -733,12 +755,13 @@ export function ChethabadiStudio() {
             </div>
           </div>
 
-          <div className="mt-5 flex w-full max-w-[600px] flex-col gap-3 sm:flex-row">
+          <div className="mt-10 flex w-full max-w-[600px] flex-col gap-3 sm:flex-row">
             <button
               type="button"
               onClick={handlePerformChethabadi}
               disabled={sequence !== "none"}
-              className="group inline-flex flex-1 cursor-pointer items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 px-6 py-4 text-base font-black tracking-wide text-white shadow-[0_12px_32px_-8px_rgba(220,38,38,0.7)] transition hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
+              className="group inline-flex flex-1 cursor-pointer items-center justify-center gap-2.5 rounded-md border-2 border-[#d4a514] bg-[radial-gradient(circle_at_50%_30%,#e11d2a,#8b0a14)] px-6 py-4 text-lg tracking-wide text-[#fff4d6] shadow-[0_12px_32px_-8px_rgba(193,18,31,0.8)] transition hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
+              style={{ fontFamily: "var(--font-display)" }}
             >
               <Flame className="h-5 w-5 transition-transform group-hover:scale-125" />
               CHETHABADI CHEY
@@ -748,7 +771,8 @@ export function ChethabadiStudio() {
               type="button"
               onClick={handleRemoveDishti}
               disabled={sequence !== "none"}
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-emerald-400/45 bg-emerald-950/60 px-5 py-4 text-sm font-extrabold text-emerald-200 transition hover:bg-emerald-900/60 active:scale-[0.98] disabled:opacity-60"
+              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border-2 border-[#d4a514]/70 bg-[radial-gradient(circle_at_50%_30%,#e6b422,#a37c0a)] px-5 py-4 text-base text-[#2a1606] transition hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
+              style={{ fontFamily: "var(--font-display)" }}
             >
               <Sparkles className="h-4 w-4" />
               Dishti Teeyi

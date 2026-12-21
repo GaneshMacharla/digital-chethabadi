@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Cinzel_Decorative, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans, Rozha_One, Tiro_Telugu } from "next/font/google";
 import "./globals.css";
 import { ADSENSE_CLIENT } from "@/lib/adsense";
 
-const displayFont = Cinzel_Decorative({
+const displayFont = Rozha_One({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["700", "900"],
+  weight: "400",
+});
+
+const teluguFont = Tiro_Telugu({
+  variable: "--font-telugu",
+  subsets: ["telugu"],
+  weight: "400",
 });
 
 const bodyFont = Plus_Jakarta_Sans({
@@ -31,9 +37,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} h-full antialiased`}
+      className={`${displayFont.variable} ${teluguFont.variable} ${bodyFont.variable} ${monoFont.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#0b0608] font-sans text-amber-50 selection:bg-amber-500/30 selection:text-amber-100">
+      <body className="min-h-full bg-[#140c07] font-sans text-amber-50 selection:bg-amber-500/30 selection:text-amber-100">
         {children}
         {ADSENSE_CLIENT && (
           <Script

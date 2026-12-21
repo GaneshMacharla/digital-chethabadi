@@ -6,8 +6,9 @@ interface YantraOverlayProps {
 }
 
 export function YantraOverlay({ active, blessed }: YantraOverlayProps) {
-  const outerColor = blessed ? "#34d399" : active ? "#ef4444" : "#f59e0b";
-  const innerColor = blessed ? "#6ee7b7" : active ? "#fbbf24" : "#dc2626";
+  // Rice-flour white, kumkum red and turmeric yellow, like a muggu drawn on the floor
+  const outerColor = blessed ? "#facc15" : active ? "#ff2a3a" : "#f5efe0";
+  const innerColor = blessed ? "#fde68a" : active ? "#facc15" : "#c1121f";
 
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">

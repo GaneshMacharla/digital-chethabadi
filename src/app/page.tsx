@@ -24,7 +24,7 @@ export default function HomePage() {
       <EmberField />
 
       {/* Scrolling Live Parody Ticker */}
-      <div className="relative z-10 overflow-hidden border-b border-amber-500/20 bg-zinc-950/85 py-2 backdrop-blur-md">
+      <div className="relative z-10 overflow-hidden border-b-2 border-[#b8860b]/60 bg-[#0e0804]/90 py-2 backdrop-blur-md">
         <div className="flex w-max animate-marquee gap-10 whitespace-nowrap font-mono text-[11px] font-bold tracking-wider text-amber-300/90 uppercase">
           {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
             <span key={idx} className="inline-flex items-center gap-2">
@@ -38,18 +38,28 @@ export default function HomePage() {
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
         {/* Theatrical Hero Header */}
         <header className="mb-8 text-center">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-gradient-to-r from-red-950/70 via-amber-950/50 to-red-950/70 px-4 py-1.5 text-[11px] font-bold tracking-[0.2em] text-amber-300 uppercase shadow-lg shadow-red-950/50 backdrop-blur-md">
-            <span>🧿</span>
+          <div className="mb-4 inline-flex items-center gap-2 rounded-sm border border-[#d4a514]/45 bg-[#1c120b]/80 px-4 py-1.5 text-[11px] font-bold tracking-[0.2em] text-amber-300 uppercase shadow-lg shadow-red-950/50 backdrop-blur-md">
+            <span>🍋</span>
             100% Fake • 1000% Lolli • Zero Harm
             <span>🌶️</span>
           </div>
 
-          <h1
-            className="bg-gradient-to-b from-amber-100 via-amber-400 to-red-500 bg-clip-text text-4xl font-black tracking-tight text-transparent drop-shadow-[0_6px_28px_rgba(220,38,38,0.35)] sm:text-6xl"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Telangana Chethabadi
+          <h1>
+            <span
+              lang="te"
+              className="block text-6xl leading-[1.15] text-[#e11d2a] drop-shadow-[0_0_22px_rgba(193,18,31,0.55)] [text-shadow:0_2px_0_#5b0710,0_0_2px_#d4a514] sm:text-8xl"
+              style={{ fontFamily: "var(--font-telugu)" }}
+            >
+              చేతబడి
+            </span>
+            <span
+              className="mt-1 block text-2xl tracking-wide text-[#e6b422] sm:text-4xl"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Telangana Chethabadi
+            </span>
           </h1>
+          <div className="pasupu-kumkuma mx-auto mt-4 h-1 w-40 rounded-full opacity-80" />
 
           <p className="mx-auto mt-3 max-w-2xl text-sm font-medium text-amber-100/80 sm:text-base">
             Internet lo most over-the-top meme altar. Ye photo ayina upload
@@ -62,9 +72,9 @@ export default function HomePage() {
             {STEPS.map((step) => (
               <div
                 key={step.num}
-                className="glass-panel flex items-center gap-3 rounded-2xl border border-amber-500/15 px-4 py-2.5 text-left"
+                className="glass-panel flex items-center gap-3 rounded-md border border-[#d4a514]/20 px-4 py-2.5 text-left"
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400/25 to-red-600/25 font-mono text-xs font-black text-amber-300 ring-1 ring-amber-400/40">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_40%_35%,#ff3b4a,#c1121f_60%,#6b0710)] font-mono text-xs font-black text-[#fff4d6] ring-2 ring-[#d4a514]/70">
                   {step.num}
                 </span>
                 <div>

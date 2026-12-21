@@ -4,6 +4,7 @@
   --font-display: var(--font-display), Georgia, serif;
   --font-sans: var(--font-body), Arial, sans-serif;
   --font-mono: var(--font-mono), monospace;
+  --font-telugu: var(--font-telugu), var(--font-display), serif;
 }
 
 @keyframes spinSlow {
@@ -195,36 +196,66 @@
 
 .brass-frame {
   box-shadow:
-    inset 0 1px 0 rgba(253, 224, 71, 0.28),
-    inset 0 -1px 0 rgba(127, 29, 29, 0.45),
-    0 25px 60px -15px rgba(0, 0, 0, 0.85),
-    0 0 40px -12px rgba(220, 38, 38, 0.32);
+    inset 0 0 0 2px rgba(212, 165, 20, 0.55),
+    inset 0 0 40px rgba(0, 0, 0, 0.65),
+    0 30px 70px -20px rgba(0, 0, 0, 0.95),
+    0 0 60px -10px rgba(249, 115, 22, 0.28);
 }
 
+/* Weathered earth / soot panels */
 .glass-panel {
-  background: linear-gradient(
-    180deg,
-    rgba(24, 13, 16, 0.86) 0%,
-    rgba(12, 7, 9, 0.92) 100%
-  );
-  backdrop-filter: blur(16px);
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.22 0 0 0 0 0.12 0 0 0 0.10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    linear-gradient(180deg, rgba(38, 24, 15, 0.92) 0%, rgba(20, 12, 8, 0.96) 100%);
   box-shadow:
-    inset 0 1px 0 rgba(251, 191, 36, 0.14),
+    inset 0 1px 0 rgba(212, 165, 20, 0.16),
     0 18px 40px -20px rgba(0, 0, 0, 0.9);
 }
 
 body {
-  background-color: #090406;
+  background-color: #140c07;
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(185, 28, 28, 0.28), transparent 65%),
-    radial-gradient(circle at 12% 30%, rgba(217, 119, 6, 0.13), transparent 40%),
-    radial-gradient(circle at 88% 25%, rgba(220, 38, 38, 0.14), transparent 42%),
-    radial-gradient(ellipse 70% 45% at 50% 110%, rgba(127, 29, 29, 0.24), transparent 60%);
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.26 0 0 0 0 0.14 0 0 0 0.13 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    radial-gradient(ellipse 70% 45% at 50% -8%, rgba(234, 88, 12, 0.22), transparent 65%),
+    radial-gradient(circle at 10% 35%, rgba(212, 165, 20, 0.10), transparent 40%),
+    radial-gradient(circle at 90% 30%, rgba(193, 18, 31, 0.14), transparent 42%),
+    radial-gradient(ellipse 80% 50% at 50% 110%, rgba(0, 0, 0, 0.7), transparent 60%);
   background-attachment: fixed;
 }
 
-/* Subtle dot pattern */
+/* Faint chalk dots on the floor */
 .bg-sacred-grid {
-  background-image: radial-gradient(rgba(251, 191, 36, 0.08) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-image: radial-gradient(rgba(245, 239, 224, 0.05) 1.2px, transparent 1.3px);
+  background-size: 34px 34px;
+}
+
+/* Chukkala muggu (rice-flour rangoli) drawn on dark earth */
+.muggu-floor {
+  background-color: #24170e;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><g fill='none' stroke='%23f5efe0' stroke-opacity='0.55' stroke-width='1.5' stroke-linecap='round'><path d='M22 5 Q39 5 39 22 Q39 39 22 39 Q5 39 5 22 Q5 5 22 5Z'/><path d='M22 13 Q31 22 22 31 Q13 22 22 13Z'/><path d='M0 22 Q5 17 5 22 M44 22 Q39 27 39 22 M22 0 Q27 5 22 5 M22 44 Q17 39 22 39'/></g><g fill='%23f5efe0' fill-opacity='0.75'><circle cx='22' cy='22' r='1.6'/><circle cx='0' cy='0' r='1.6'/><circle cx='44' cy='0' r='1.6'/><circle cx='0' cy='44' r='1.6'/><circle cx='44' cy='44' r='1.6'/></g></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.06 0 0 0 0 0.03 0 0 0 0.45 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 44px 44px, 200px 200px;
+}
+
+/* Turmeric + kumkum border stripe */
+.pasupu-kumkuma {
+  background: repeating-linear-gradient(
+    90deg,
+    #d4a514 0 14px,
+    #b8860b 14px 16px,
+    #c1121f 16px 22px,
+    #b8860b 22px 24px
+  );
+}
+
+@keyframes lampFlicker {
+  0%, 100% { transform: scaleY(1) translateY(0); filter: drop-shadow(0 -6px 14px rgba(251, 191, 36, 0.85)); }
+  30% { transform: scaleY(1.06) translateY(-1px) rotate(-1deg); filter: drop-shadow(0 -8px 20px rgba(249, 115, 22, 0.9)); }
+  60% { transform: scaleY(0.96) translateY(1px) rotate(1deg); filter: drop-shadow(0 -5px 12px rgba(251, 191, 36, 0.75)); }
+}
+
+.animate-lamp {
+  transform-origin: 50% 100%;
+  animation: lampFlicker 1.6s ease-in-out infinite;
 }

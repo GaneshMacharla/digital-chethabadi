@@ -18,6 +18,7 @@ import {
   type AuraFilterId,
   type PropId,
 } from "@/lib/chethabadi-data";
+import { propArtUrl } from "@/lib/prop-art";
 
 export interface LogEntry {
   id: number;
@@ -138,7 +139,7 @@ export function ControlPanel({
             <div>
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold text-zinc-400">
-                  Pick a prop &amp; click the photo
+                  Vasthuvu select chesi photo meeda click chey
                 </span>
                 <div className="flex items-center gap-1.5">
                   <button
@@ -174,11 +175,18 @@ export function ControlPanel({
                           : "border-white/10 bg-zinc-900/60 hover:border-amber-400/40"
                       }`}
                     >
-                      <span className="text-2xl leading-none transition-transform group-hover:scale-125">
-                        {prop.emoji}
-                      </span>
-                      <span className="text-[11px] font-bold text-zinc-100">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={propArtUrl(prop.id)}
+                        alt=""
+                        aria-hidden="true"
+                        className="h-14 w-14 rounded-full bg-[radial-gradient(circle,#6b4a2e_0%,#3a2616_70%)] p-1 shadow-[inset_0_0_0_1px_rgba(245,239,224,0.25)] transition-transform group-hover:scale-110"
+                      />
+                      <span className="text-[11px] leading-tight font-bold text-zinc-100">
                         {prop.label}
+                      </span>
+                      <span className="text-[9.5px] leading-tight text-zinc-500">
+                        {prop.shortHint}
                       </span>
                     </button>
                   );

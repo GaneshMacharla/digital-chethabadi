@@ -5,6 +5,7 @@ import {
   type AuraFilterId,
   type PlacedProp,
 } from "./chethabadi-data";
+import { DEEPAM_URL, propArtUrl } from "./prop-art";
 
 export interface ExportOptions {
   imageSrc: string;
@@ -22,6 +23,62 @@ function loadImage(src: string): Promise<HTMLImageElement> {
     img.onerror = (err) => reject(err);
     img.src = src;
   });
+}
+
+/** Chukkala muggu (rice-flour rangoli) tiles on dark earth. */
+function drawMugguFloor(ctx: CanvasRenderingContext2D, W: number, H: number) {
+  ctx.fillStyle = "#24170e";
+  ctx.fillRect(0, 0, W, H);
+  // soil speckle
+  for (let i = 0; i < 2600; i++) {
+    ctx.fillStyle = `rgba(${Math.random() < 0.5 ? "0,0,0" : "120,80,45"},${(Math.random() * 0.25).toFixed(2)})`;
+    ctx.fillRect(Math.random() * W, Math.random() * H, 1.6, 1.6);
+  }
+  const T = 44;
+  ctx.strokeStyle = "rgba(245,239,224,0.5)";
+  ctx.fillStyle = "rgba(245,239,224,0.72)";
+  ctx.lineWidth = 1.6;
+  ctx.lineCap = "round";
+  for (let y = 0; y < H + T; y += T) {
+    for (let x = 0; x < W + T; x += T) {
+      const cx = x + T / 2;
+      const cy = y + T / 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 17);
+      ctx.quadraticCurveTo(cx + 17, cy - 17, cx + 17, cy);
+      ctx.quadraticCurveTo(cx + 17, cy + 17, cx, cy + 17);
+      ctx.quadraticCurveTo(cx - 17, cy + 17, cx - 17, cy);
+      ctx.quadraticCurveTo(cx - 17, cy - 17, cx, cy - 17);
+      ctx.moveTo(cx, cy - 9);
+      ctx.quadraticCurveTo(cx + 9, cy, cx, cy + 9);
+      ctx.quadraticCurveTo(cx - 9, cy, cx, cy - 9);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx, cy, 1.6, 0, Math.PI * 2);
+      ctx.arc(x, y, 1.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  // darken so the photo and text stay readable
+  const shade = ctx.createRadialGradient(W / 2, H / 2, 200, W / 2, H / 2, 720);
+  shade.addColorStop(0, "rgba(20,12,7,0.35)");
+  shade.addColorStop(1, "rgba(10,6,3,0.75)");
+  ctx.fillStyle = shade;
+  ctx.fillRect(0, 0, W, H);
+}
+
+/** Turmeric / kumkum striped band. */
+function drawPasupuKumkuma(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) {
+  const pattern: [string, number][] = [["#d4a514", 14], ["#b8860b", 2], ["#c1121f", 6], ["#b8860b", 2]];
+  let cx = x;
+  let i = 0;
+  while (cx < x + w) {
+    const [col, len] = pattern[i % pattern.length];
+    ctx.fillStyle = col;
+    ctx.fillRect(cx, y, Math.min(len, x + w - cx), h);
+    cx += len;
+    i++;
+  }
 }
 
 function wrapText(
@@ -55,30 +112,18 @@ export async function exportChethabadiPng(opts: ExportOptions): Promise<void> {
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Canvas context unavailable");
 
-  // 1. Background gradient
-  const bg = ctx.createRadialGradient(W / 2, 430, 80, W / 2, 500, 680);
-  if (opts.status === "blessed") {
-    bg.addColorStop(0, "#1e293b");
-    bg.addColorStop(1, "#09090b");
-  } else {
-    bg.addColorStop(0, "#2b0a0d");
-    bg.addColorStop(1, "#090607");
-  }
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, W, H);
-
-  // Outer ornate border
-  ctx.strokeStyle = opts.status === "blessed" ? "#34d399" : "#f59e0b";
-  ctx.lineWidth = 4;
-  ctx.strokeRect(24, 24, W - 48, H - 48);
-  ctx.strokeStyle = opts.status === "blessed" ? "rgba(52,211,153,0.35)" : "rgba(220,38,38,0.45)";
-  ctx.lineWidth = 2;
-  ctx.strokeRect(36, 36, W - 72, H - 72);
+  // 1. Muggu floor background with turmeric/kumkum bands
+  drawMugguFloor(ctx, W, H);
+  drawPasupuKumkuma(ctx, 0, 0, W, 10);
+  drawPasupuKumkuma(ctx, 0, H - 10, W, 10);
+  ctx.strokeStyle = "#b8860b";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(22, 22, W - 44, H - 44);
 
   // 2. Top header
   ctx.textAlign = "center";
-  ctx.fillStyle = opts.status === "blessed" ? "#6ee7b7" : "#fbbf24";
-  ctx.font = "700 22px Arial, sans-serif";
+  ctx.fillStyle = "#e6b422";
+  ctx.font = "700 22px Georgia, serif";
   ctx.fillText(
     opts.status === "blessed"
       ? "DISHTI POYINDI • 100% FAKE PARODY"
@@ -94,7 +139,7 @@ export async function exportChethabadiPng(opts: ExportOptions): Promise<void> {
 
   ctx.save();
   ctx.beginPath();
-  ctx.roundRect(stageX, stageY, stageSize, stageSize, 24);
+  ctx.rect(stageX, stageY, stageSize, stageSize);
   ctx.clip();
 
   // Fill behind image
@@ -146,8 +191,8 @@ export async function exportChethabadiPng(opts: ExportOptions): Promise<void> {
   ctx.translate(stageX + stageSize / 2, stageY + stageSize / 2);
   ctx.strokeStyle =
     opts.status === "blessed"
-      ? "rgba(52, 211, 153, 0.35)"
-      : "rgba(245, 158, 11, 0.35)";
+      ? "rgba(250, 204, 21, 0.4)"
+      : "rgba(245, 239, 224, 0.4)";
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.arc(0, 0, stageSize * 0.44, 0, Math.PI * 2);
@@ -159,22 +204,26 @@ export async function exportChethabadiPng(opts: ExportOptions): Promise<void> {
   ctx.setLineDash([]);
   ctx.restore();
 
-  // 4. Placed props
+  // 4. Placed props (same artwork as on screen)
+  const propIds = [...new Set(opts.props.map((p) => p.propId))];
+  const propImgs = new Map(
+    await Promise.all(propIds.map(async (id) => [id, await loadImage(propArtUrl(id))] as const))
+  );
   for (const placed of opts.props) {
     const def = RITUAL_PROPS.find((p) => p.id === placed.propId);
-    if (!def) continue;
+    const art = propImgs.get(placed.propId);
+    if (!def || !art) continue;
     const px = stageX + (placed.x / 100) * stageSize;
     const py = stageY + (placed.y / 100) * stageSize;
-    const fontSize = Math.round(def.defaultSize * placed.scale * 1.45);
+    // on-screen size is defaultSize * scale * 1.3 on a ~550px stage
+    const size = Math.round(def.defaultSize * placed.scale * 1.3 * (stageSize / 550));
     ctx.save();
     ctx.translate(px, py);
     ctx.rotate((placed.rotation * Math.PI) / 180);
-    ctx.font = `${fontSize}px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.shadowColor = "rgba(0,0,0,0.75)";
-    ctx.shadowBlur = 12;
-    ctx.fillText(def.emoji, 0, 0);
+    ctx.shadowColor = "rgba(0,0,0,0.7)";
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetY = 8;
+    ctx.drawImage(art, -size / 2, -size / 2, size, size);
     ctx.restore();
   }
 
@@ -183,43 +232,52 @@ export async function exportChethabadiPng(opts: ExportOptions): Promise<void> {
     ctx.save();
     ctx.translate(stageX + stageSize - 170, stageY + 115);
     ctx.rotate(-0.18);
-    const stampColor = opts.status === "blessed" ? "#10b981" : "#ef4444";
-    ctx.fillStyle =
-      opts.status === "blessed"
-        ? "rgba(6, 78, 59, 0.85)"
-        : "rgba(127, 29, 29, 0.88)";
+    const stampColor = opts.status === "blessed" ? "#facc15" : "#ff2a3a";
+    ctx.globalAlpha = 0.9;
     ctx.strokeStyle = stampColor;
-    ctx.lineWidth = 6;
+    ctx.lineWidth = 5;
     ctx.beginPath();
-    ctx.roundRect(-145, -42, 290, 84, 14);
-    ctx.fill();
+    ctx.roundRect(-150, -46, 300, 92, 8);
+    ctx.stroke();
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(-140, -36, 280, 72, 6);
     ctx.stroke();
 
-    ctx.fillStyle = opts.status === "blessed" ? "#d1fae5" : "#fef2f2";
-    ctx.font = "900 30px Arial, sans-serif";
+    ctx.fillStyle = stampColor;
+    const stampText = opts.status === "blessed" ? "SAFE GA UNNAV" : "CHETHABADI DONE";
+    let stampFont = 30;
+    do {
+      ctx.font = `900 ${stampFont}px Georgia, serif`;
+      stampFont -= 1;
+    } while (ctx.measureText(stampText).width > 250 && stampFont > 14);
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(
-      opts.status === "blessed" ? "SAFE GA UNNAV" : "CHETHABADI DONE",
-      0,
-      2
-    );
+    ctx.fillText(stampText, 0, 2);
     ctx.restore();
   }
 
   ctx.restore();
 
-  // Stage frame border
-  ctx.strokeStyle = opts.status === "blessed" ? "#34d399" : "#d97706";
+  // Stage frame: rice-flour line + turmeric border, with lamps at the corners
+  ctx.strokeStyle = "rgba(245,239,224,0.55)";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(stageX - 9, stageY - 9, stageSize + 18, stageSize + 18);
+  ctx.strokeStyle = opts.status === "blessed" ? "#facc15" : "#b8860b";
   ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.roundRect(stageX, stageY, stageSize, stageSize, 24);
-  ctx.stroke();
+  ctx.strokeRect(stageX, stageY, stageSize, stageSize);
+  const lamp = await loadImage(DEEPAM_URL);
+  for (const [lx, ly] of [
+    [stageX - 30, stageY - 52],
+    [stageX + stageSize - 50, stageY - 52],
+  ]) {
+    ctx.drawImage(lamp, lx, ly, 80, 80);
+  }
 
   // 6. Curse caption below image
   ctx.textAlign = "center";
   ctx.fillStyle = "#fef3c7";
-  ctx.font = "800 30px Arial, sans-serif";
+  ctx.font = "800 30px Georgia, serif";
   const caption =
     opts.status === "blessed"
       ? "Dishti motham poyindi! Good vibes & fast Wi-Fi vachesindi."
