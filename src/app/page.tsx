@@ -121,13 +121,6 @@ export default function HomePage() {
             >
               Terms &amp; Conditions
             </Link>
-            <span className="mx-2 text-amber-500/40">•</span>
-            <Link
-              href="/terms"
-              className="underline decoration-amber-500/40 underline-offset-4 hover:text-amber-200"
-            >
-              Terms &amp; Conditions
-            </Link>
           </p>
         </footer>
       </div>
