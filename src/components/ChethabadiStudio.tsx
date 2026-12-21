@@ -34,6 +34,12 @@ import {
 } from "@/lib/chethabadi-data";
 import { exportChethabadiPng } from "@/lib/export-canvas";
 import {
+  clearSessionImage,
+  compressImageFile,
+  loadSessionImage,
+  saveSessionImage,
+} from "@/lib/session-image";
+import {
   playDishtiChime,
   playPropSound,
   playRitualDrama,
@@ -73,6 +79,7 @@ export function ChethabadiStudio() {
   const [lightningFlash, setLightningFlash] = useState<boolean>(false);
   const [isDraggingFile, setIsDraggingFile] = useState<boolean>(false);
   const [isExporting, setIsExporting] = useState<boolean>(false);
+  const [sessionState, setSessionState] = useState<"none" | "stored" | "purged">("none");
   const [sparks, setSparks] = useState<Spark[]>([]);
   const [logs, setLogs] = useState<LogEntry[]>([
     {
@@ -95,7 +102,30 @@ export function ChethabadiStudio() {
     timersRef.current = [];
   }, []);
 
-  useEffect(() => () => clearTimers(), [clearTimers]);
+  useEffect(() => {
+    const restoreTimer = window.setTimeout(() => {
+      const restored = loadSessionImage();
+      if (restored) {
+        setImageSrc(restored.dataUrl);
+        setImageLabel(restored.label);
+        setSessionState("stored");
+        setLogs((prev) =>
+          [
+            {
+              id: logIdRef.current++,
+              text: `Restored “${restored.label}” from this session (auto-clears on download).`,
+              tone: "amber" as const,
+            },
+            ...prev,
+          ].slice(0, 4)
+        );
+      }
+    }, 0);
+    return () => {
+      window.clearTimeout(restoreTimer);
+      clearTimers();
+    };
+  }, [clearTimers]);
 
   const pushLog = useCallback((text: string, tone: LogEntry["tone"] = "amber") => {
     const id = logIdRef.current++;
@@ -135,21 +165,27 @@ export function ChethabadiStudio() {
   }, []);
 
   const readFileAsDataUrl = useCallback(
-    (file: File) => {
+    async (file: File) => {
       if (!file.type.startsWith("image/")) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === "string") {
-          setImageSrc(reader.result);
-          const cleanName =
-            file.name.replace(/\.[^.]+$/, "") || "Uploaded Photo";
-          setImageLabel(cleanName);
-          setPlacedProps([]);
-          setStatus("idle");
-          pushLog(`Loaded target: “${cleanName}”`, "amber");
-        }
-      };
-      reader.readAsDataURL(file);
+      try {
+        const dataUrl = await compressImageFile(file);
+        const cleanName =
+          file.name.replace(/\.[^.]+$/, "") || "Uploaded Photo";
+        setImageSrc(dataUrl);
+        setImageLabel(cleanName);
+        setPlacedProps([]);
+        setStatus("idle");
+        const saved = saveSessionImage(dataUrl, cleanName);
+        setSessionState(saved ? "stored" : "none");
+        pushLog(
+          saved
+            ? `Saved “${cleanName}” in session only — clears on download.`
+            : `Loaded “${cleanName}” in memory (too large for session cache).`,
+          "amber"
+        );
+      } catch {
+        pushLog("Could not read that image file. Try another PNG/JPG.", "red");
+      }
     },
     [pushLog]
   );
@@ -168,6 +204,8 @@ export function ChethabadiStudio() {
   };
 
   const selectSample = (sample: SampleTarget, customCurse?: string) => {
+    clearSessionImage();
+    setSessionState("none");
     setImageSrc(sample.dataUrl);
     setImageLabel(sample.label);
     setPlacedProps([]);
@@ -372,7 +410,13 @@ export function ChethabadiStudio() {
         curseText,
         status,
       });
-      pushLog("Exported high-res Meme PNG!", "emerald");
+      if (sessionState === "stored") {
+        clearSessionImage();
+        setSessionState("purged");
+        pushLog("Downloaded! Uploaded photo purged from session.", "emerald");
+      } else {
+        pushLog("Exported high-res Meme PNG!", "emerald");
+      }
     } finally {
       setIsExporting(false);
     }
@@ -454,6 +498,40 @@ export function ChethabadiStudio() {
           </button>
         </div>
       </div>
+
+      {/* Session Privacy Status Pill */}
+      {sessionState !== "none" && (
+        <div
+          className={`mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-2 text-xs font-bold backdrop-blur-md ${
+            sessionState === "stored"
+              ? "border-amber-400/35 bg-amber-950/35 text-amber-200"
+              : "border-emerald-400/35 bg-emerald-950/35 text-emerald-200"
+          }`}
+        >
+          <span>
+            {sessionState === "stored"
+              ? "⏳ Photo held in this browser session only (no DB, no server) — auto-clears right after download."
+              : "✓ Meme downloaded & uploaded photo purged from this browser session."}
+          </span>
+          {sessionState === "stored" && (
+            <button
+              type="button"
+              onClick={() => {
+                clearSessionImage();
+                setSessionState("purged");
+                setImageSrc(SAMPLE_TARGETS[0].dataUrl);
+                setImageLabel(SAMPLE_TARGETS[0].label);
+                setPlacedProps([]);
+                setStatus("idle");
+                pushLog("Manually purged uploaded photo from session.", "emerald");
+              }}
+              className="cursor-pointer rounded-lg border border-amber-300/40 bg-zinc-950/60 px-2.5 py-1 text-[11px] font-extrabold text-amber-200 transition hover:bg-amber-500/20"
+            >
+              Purge Now
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Main Two-Column Studio */}
       <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-12">
