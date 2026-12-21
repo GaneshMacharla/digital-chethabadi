@@ -53,96 +53,96 @@ export const RITUAL_PROPS: RitualPropDef[] = [
   {
     id: "nimbu-mirchi",
     emoji: "🧿",
-    label: "Evil Eye Charm",
-    shortHint: "Anti-dishti classic",
+    label: "Dishti Bomma",
+    shortHint: "Kotha illu protection",
     defaultSize: 64,
     sound: "stamp",
   },
   {
     id: "lemon",
     emoji: "🍋",
-    label: "Sacred Lemon",
-    shortHint: "Sour nimbu energy",
+    label: "Nimmakaya",
+    shortHint: "Bandi tyre kinda pettu",
     defaultSize: 54,
     sound: "stamp",
   },
   {
     id: "red-chilli",
     emoji: "🌶️",
-    label: "Red Chilli",
-    shortHint: "Extra spicy dishti",
+    label: "Khammam Mirchi",
+    shortHint: "Kaaram mast undi",
     defaultSize: 54,
     sound: "fire",
   },
   {
     id: "voodoo-pin",
     emoji: "📌",
-    label: "Voodoo Pin",
-    shortHint: "Poke anywhere!",
+    label: "Soodi",
+    shortHint: "Ekkada kavalante akkada guchu",
     defaultSize: 48,
     sound: "pin",
   },
   {
     id: "kumkum",
     emoji: "🔴",
-    label: "Kumkum Dot",
-    shortHint: "Forehead bottu",
+    label: "Kumkuma Bottu",
+    shortHint: "Nuduti meeda bottu",
     defaultSize: 38,
     sound: "stamp",
   },
   {
     id: "laser-eyes",
     emoji: "👁️",
-    label: "Hypno Eye",
-    shortHint: "Staring intensely",
+    label: "Kanti Dishti",
+    shortHint: "Pakkinti aunty choopu",
     defaultSize: 56,
     sound: "zap",
   },
   {
     id: "camphor",
     emoji: "🔥",
-    label: "Camphor Fire",
-    shortHint: "Dramatic flames",
+    label: "Karpuram Harathi",
+    shortHint: "Jatara level manta",
     defaultSize: 60,
     sound: "fire",
   },
   {
     id: "coconut",
     emoji: "🥥",
-    label: "Coconut",
-    shortHint: "Smash for drama",
+    label: "Kobbari Kaaya",
+    shortHint: "Thattu mani kottu",
     defaultSize: 58,
     sound: "coconut",
   },
   {
     id: "marigold",
     emoji: "🌼",
-    label: "Marigold",
-    shortHint: "Festival swag",
+    label: "Tangedu Puvvu",
+    shortHint: "Bathukamma swag",
     defaultSize: 52,
     sound: "stamp",
   },
   {
     id: "skull",
     emoji: "💀",
-    label: "Spooky Skull",
-    shortHint: "Peak cinema vibes",
+    label: "Dayyam Bomma",
+    shortHint: "Raatri 12 horror vibes",
     defaultSize: 60,
     sound: "stamp",
   },
   {
     id: "black-thread",
     emoji: "🖤",
-    label: "Nalla Dhaaram",
-    shortHint: "Classic black charm",
+    label: "Nalla Daaram",
+    shortHint: "Ammamma special",
     defaultSize: 46,
     sound: "stamp",
   },
   {
     id: "lightning",
     emoji: "⚡",
-    label: "Thunder Bolt",
-    shortHint: "Cue dramatic BGM",
+    label: "Urumu",
+    shortHint: "Mass BGM ready",
     defaultSize: 62,
     sound: "zap",
   },
@@ -151,35 +151,35 @@ export const RITUAL_PROPS: RitualPropDef[] = [
 export const AURA_FILTERS: AuraFilterDef[] = [
   {
     id: "normal",
-    label: "Normal",
+    label: "Normal ga",
     cssFilter: "none",
     tintColor: "transparent",
     badge: "Clean",
   },
   {
     id: "blood-moon",
-    label: "Blood Moon",
+    label: "Amavasya Red",
     cssFilter: "contrast(1.25) saturate(1.4) sepia(0.35) hue-rotate(-35deg)",
     tintColor: "rgba(220, 38, 38, 0.28)",
     badge: "Classic",
   },
   {
     id: "villain-bw",
-    label: "Villain B&W",
+    label: "Old Villain B&W",
     cssFilter: "grayscale(1) contrast(1.45) brightness(0.9)",
     tintColor: "rgba(0, 0, 0, 0.2)",
     badge: "Flashback",
   },
   {
     id: "haunted-green",
-    label: "Ghost Green",
+    label: "Dayyam Green",
     cssFilter: "contrast(1.2) saturate(1.2) hue-rotate(70deg) brightness(0.95)",
     tintColor: "rgba(16, 185, 129, 0.22)",
     badge: "Spooky",
   },
   {
     id: "deep-fried",
-    label: "Deep-Fried",
+    label: "Mirchi Bajji Fried",
     cssFilter: "contrast(1.9) saturate(2.8) brightness(1.08)",
     tintColor: "rgba(245, 158, 11, 0.16)",
     badge: "Meme",
@@ -187,34 +187,35 @@ export const AURA_FILTERS: AuraFilterDef[] = [
 ];
 
 export const FUNNY_CURSES: string[] = [
-  "May their Wi-Fi buffer at 99% forever",
-  "May both sides of their pillow always stay warm",
-  "May their samosa be lukewarm with zero chutney",
-  "May they step on a tiny wet spot while wearing fresh socks",
-  "May their crush reply with just 'k'",
-  "May a single mosquito buzz near their ear only at 2 AM",
-  "May they hit every single red light when already late",
-  "May their code fail because of one invisible semicolon",
-  "May the auto anna always ask for double meter",
-  "May their tea always be either boiling lava or ice cold",
-  "May their phone charger only work at a 47° angle",
-  "May their Netflix password randomly ask for verification",
+  "Wi-Fi 99% daggare eppudu aagipovali ra bey",
+  "Biryani lo leg piece kakunda only aloo raavali",
+  "Irani chai eppudu challaga raavali, Osmania biscuit lekunda",
+  "Crush 'hmm' ani matrame reply ivvali",
+  "Mehdipatnam signal lo roju green light miss avvali",
+  "Metro door saripoga mukham meeda moosukovali",
+  "Auto anna eppudu 'meter ledu bhai, 200 ivvu' anali",
+  "Raatri 2 ki okka doma chevi daggara paata paadali",
+  "Mirchi bajji lo mirchi lekunda only senaga pindi raavali",
+  "Code lo okka semicolon kanipinchakunda dobbali",
+  "Phone charger 47° angle lo matrame pani cheyyali",
+  "Friday 6 PM ki manager 'quick call' pettali",
+  "Ameerpet traffic lo bandi reserve ki raavali",
 ];
 
 export const RITUAL_CHANTS: string[] = [
-  "Consulting Babaji on WhatsApp…",
-  "Scanning target aura for Monday energy…",
-  "Deploying 3 lemons & 7 extra-spicy chillies…",
-  "Cueing overly dramatic Telugu cinema thunder…",
-  "Uploading mild inconvenience to the universe…",
-  "Buffering karma… please hold (99%)…",
+  "Babaji tho WhatsApp lo consult chestunnam…",
+  "Target aura lo Monday pareshani scan chestunnam…",
+  "3 nimmakayalu & 7 Khammam mirchilu deploy…",
+  "Mass Telugu cinema urumu BGM ready…",
+  "Chinna pareshani universe ki upload avtundi…",
+  "Karma buffering… konchem aagu bey (99%)…",
 ];
 
 export const DISHTI_CHANTS: string[] = [
-  "Waving virtual camphor in circles…",
-  "Sprinkling digital rock salt & red chillies…",
-  "Reversing buffering Wi-Fi energy…",
-  "Target aura now 100% sparkling clean!",
+  "Virtual karpuram tho dishti teestunnam…",
+  "Uppu, endu mirchi tho digital dishti teestunnam…",
+  "Buffering Wi-Fi energy reverse chestunnam…",
+  "Target aura ippudu 100% kirak clean!",
 ];
 
 export interface SampleTarget {
@@ -255,29 +256,34 @@ export const SAMPLE_TARGETS: SampleTarget[] = [
         <path d="M315 225 Q400 160 485 225" stroke="#ef4444" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.5"/>
         <line x1="365" y1="295" x2="435" y2="365" stroke="#ef4444" stroke-width="14" stroke-linecap="round"/>
         <line x1="435" y1="295" x2="365" y2="365" stroke="#ef4444" stroke-width="14" stroke-linecap="round"/>
-        <text x="400" y="595" font-family="Arial, sans-serif" font-weight="900" font-size="44" fill="#f8fafc" text-anchor="middle">NO INTERNET</text>
-        <text x="400" y="645" font-family="Arial, sans-serif" font-weight="600" font-size="26" fill="#94a3b8" text-anchor="middle">Connected (Buffering since 2019)</text>
+        <text x="400" y="595" font-family="Arial, sans-serif" font-weight="900" font-size="44" fill="#f8fafc" text-anchor="middle">NET LEDU BEY</text>
+        <text x="400" y="645" font-family="Arial, sans-serif" font-weight="600" font-size="26" fill="#94a3b8" text-anchor="middle">Connected (2019 nundi buffering)</text>
       </svg>
     `),
   },
   {
-    id: "monday-alarm",
-    label: "Monday 6 AM",
-    emoji: "⏰",
+    id: "traffic-signal",
+    label: "Hyd Red Signal",
+    emoji: "🚦",
     dataUrl: makeSvgDataUrl(`
       <svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
         <defs>
-          <radialGradient id="bg2" cx="50%" cy="45%" r="65%">
+          <radialGradient id="bg2" cx="50%" cy="40%" r="70%">
             <stop offset="0%" stop-color="#7c2d12"/>
             <stop offset="100%" stop-color="#1c1917"/>
           </radialGradient>
         </defs>
         <rect width="800" height="800" fill="url(#bg2)"/>
-        <rect x="170" y="210" width="460" height="290" rx="44" fill="#09090b" stroke="#f59e0b" stroke-width="10"/>
-        <text x="400" y="385" font-family="monospace" font-weight="900" font-size="112" fill="#ef4444" text-anchor="middle">06:00</text>
-        <text x="400" y="452" font-family="Arial, sans-serif" font-weight="800" font-size="34" fill="#fbbf24" text-anchor="middle">AM • MONDAY</text>
-        <text x="400" y="595" font-family="Arial, sans-serif" font-weight="900" font-size="42" fill="#fef3c7" text-anchor="middle">PUBLIC ENEMY #1</text>
-        <text x="400" y="645" font-family="Arial, sans-serif" font-weight="600" font-size="25" fill="#fdba74" text-anchor="middle">Snooze button didn't save you</text>
+        <rect x="385" y="420" width="30" height="120" fill="#52525b"/>
+        <rect x="300" y="110" width="200" height="320" rx="36" fill="#09090b" stroke="#f59e0b" stroke-width="8"/>
+        <circle cx="400" cy="190" r="50" fill="#ef4444"/>
+        <circle cx="400" cy="190" r="70" fill="#ef4444" opacity="0.2"/>
+        <circle cx="400" cy="300" r="40" fill="#3f3f46"/>
+        <circle cx="400" cy="380" r="28" fill="#27272a"/>
+        <rect x="530" y="160" width="170" height="80" rx="14" fill="#09090b" stroke="#ef4444" stroke-width="4"/>
+        <text x="615" y="217" font-family="monospace" font-weight="900" font-size="52" fill="#ef4444" text-anchor="middle">999</text>
+        <text x="400" y="610" font-family="Arial, sans-serif" font-weight="900" font-size="42" fill="#fef3c7" text-anchor="middle">MEHDIPATNAM SIGNAL</text>
+        <text x="400" y="660" font-family="Arial, sans-serif" font-weight="600" font-size="25" fill="#fdba74" text-anchor="middle">Green eppudu vastado evvariki teliyadu</text>
       </svg>
     `),
   },
@@ -301,9 +307,9 @@ export const SAMPLE_TARGETS: SampleTarget[] = [
         <text x="155" y="295" font-family="monospace" font-weight="700" font-size="30" fill="#f87171">TypeError: undefined</text>
         <text x="155" y="345" font-family="monospace" font-weight="600" font-size="26" fill="#cbd5e1">is not a function</text>
         <text x="155" y="405" font-family="monospace" font-weight="600" font-size="24" fill="#fbbf24">at line 1 (on Friday 5:59 PM)</text>
-        <text x="155" y="465" font-family="monospace" font-weight="600" font-size="22" fill="#94a3b8">// worked on my machine</text>
-        <text x="400" y="610" font-family="Arial, sans-serif" font-weight="900" font-size="40" fill="#f8fafc" text-anchor="middle">PROD IS DOWN</text>
-        <text x="400" y="655" font-family="Arial, sans-serif" font-weight="600" font-size="25" fill="#f87171" text-anchor="middle">Send nimbu-mirchi to server room</text>
+        <text x="155" y="465" font-family="monospace" font-weight="600" font-size="22" fill="#94a3b8">// naa system lo pani chesindi</text>
+        <text x="400" y="610" font-family="Arial, sans-serif" font-weight="900" font-size="40" fill="#f8fafc" text-anchor="middle">PROD POYINDI BEY</text>
+        <text x="400" y="655" font-family="Arial, sans-serif" font-weight="600" font-size="25" fill="#f87171" text-anchor="middle">Server room ki nimmakaya pampu</text>
       </svg>
     `),
   },
@@ -323,7 +329,7 @@ export const SAMPLE_TARGETS: SampleTarget[] = [
         <circle cx="400" cy="360" r="190" fill="#18181b" stroke="#facc15" stroke-width="8" stroke-dasharray="18 12"/>
         <text x="400" y="410" font-family="Arial, sans-serif" font-size="185" text-anchor="middle">🦟</text>
         <text x="400" y="595" font-family="Arial, sans-serif" font-weight="900" font-size="42" fill="#fef08a" text-anchor="middle">BZZZZZZZZZ</text>
-        <text x="400" y="645" font-family="Arial, sans-serif" font-weight="600" font-size="25" fill="#d4d4d8" text-anchor="middle">Only near your ear when lights are off</text>
+        <text x="400" y="645" font-family="Arial, sans-serif" font-weight="600" font-size="25" fill="#d4d4d8" text-anchor="middle">Light off cheste chevi daggare</text>
       </svg>
     `),
   },

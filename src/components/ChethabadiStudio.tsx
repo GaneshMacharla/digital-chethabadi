@@ -84,7 +84,7 @@ export function ChethabadiStudio() {
   const [logs, setLogs] = useState<LogEntry[]>([
     {
       id: 1,
-      text: "Altar ready. Click the photo to stamp ritual props.",
+      text: "Altar ready. Photo meeda click chesi props pettu.",
       tone: "amber",
     },
   ]);
@@ -147,12 +147,12 @@ export function ChethabadiStudio() {
   }, [placedProps.length, filterId, status]);
 
   const dramaLabel = useMemo(() => {
-    if (status === "blessed") return "Sparkling Clean ✨";
-    if (dramaScore >= 90) return "MAXIMUM DRAMA 🔥";
+    if (status === "blessed") return "Kirak Clean ✨";
+    if (dramaScore >= 90) return "MAX DRAMA RA BEY 🔥";
     if (dramaScore >= 65) return "Peak Chethabadi";
     if (dramaScore >= 40) return "Serial Villain Flashback";
-    if (dramaScore >= 18) return "Auntie Gossip Level";
-    return "Mild Annoyance";
+    if (dramaScore >= 18) return "Pakkinti Aunty Gossip Level";
+    return "Chinna Pareshani";
   }, [dramaScore, status]);
 
   const spawnSpark = useCallback((x: number, y: number, label: string) => {
@@ -184,7 +184,7 @@ export function ChethabadiStudio() {
           "amber"
         );
       } catch {
-        pushLog("Could not read that image file. Try another PNG/JPG.", "red");
+        pushLog("Ee image open kaaledu bey. Inko PNG/JPG try chey.", "red");
       }
     },
     [pushLog]
@@ -289,7 +289,7 @@ export function ChethabadiStudio() {
   const removeProp = (e: MouseEvent, uid: string) => {
     e.stopPropagation();
     setPlacedProps((prev) => prev.filter((p) => p.uid !== uid));
-    pushLog("Removed a prop from the altar.", "amber");
+    pushLog("Altar nundi oka prop teesesinam.", "amber");
   };
 
   const handleQuickFullRitual = () => {
@@ -315,8 +315,8 @@ export function ChethabadiStudio() {
     );
     if (filterId === "normal") setFilterId("blood-moon");
     playPropSound("coconut", muted);
-    spawnSpark(50, 50, "FULL COMBO!");
-    pushLog("Summoned One-Click Full Ritual combo!", "red");
+    spawnSpark(50, 50, "FULL COMBO BEY!");
+    pushLog("One-click full chethabadi combo dimpinam!", "red");
   };
 
   const handleRandomSprinkle = () => {
@@ -333,14 +333,14 @@ export function ChethabadiStudio() {
     });
     setPlacedProps((prev) => [...prev, ...added]);
     playPropSound("fire", muted);
-    spawnSpark(50, 48, "CHAOS!");
-    pushLog("Sprinkled 5 random ritual props!", "amber");
+    spawnSpark(50, 48, "GANDARGOLAM!");
+    pushLog("5 random props challinam!", "amber");
   };
 
   const handleRandomCurse = () => {
     const others = FUNNY_CURSES.filter((c) => c !== curseText);
     setCurseText(others[Math.floor(Math.random() * others.length)]);
-    pushLog("Rolled a fresh harmless curse.", "amber");
+    pushLog("Kotha harmless shaapam ready.", "amber");
   };
 
   const handlePerformChethabadi = () => {
@@ -352,7 +352,7 @@ export function ChethabadiStudio() {
     setSequence("curse");
     setChantIdx(0);
     playRitualDrama(muted);
-    pushLog("Initiating overly dramatic chethabadi…", "red");
+    pushLog("Over-dramatic chethabadi start avtundi…", "red");
 
     RITUAL_CHANTS.forEach((_, idx) => {
       if (idx === 0) return;
@@ -369,7 +369,7 @@ export function ChethabadiStudio() {
         setSequence("none");
         setStatus("cursed");
         setLightningFlash(false);
-        pushLog("CHETHABADI DONE! Download your meme PNG.", "red");
+        pushLog("CHETHABADI DONE! Meme PNG download chesko.", "red");
       }, 3200)
     );
   };
@@ -380,7 +380,7 @@ export function ChethabadiStudio() {
     setSequence("dishti");
     setChantIdx(0);
     playDishtiChime(muted);
-    pushLog("Waving virtual camphor to remove dishti…", "emerald");
+    pushLog("Virtual karpuram tho dishti teestunnam…", "emerald");
 
     DISHTI_CHANTS.forEach((_, idx) => {
       if (idx === 0) return;
@@ -394,7 +394,7 @@ export function ChethabadiStudio() {
         setPlacedProps((prev) =>
           prev.filter((p) => p.propId !== "voodoo-pin" && p.propId !== "skull")
         );
-        pushLog("Dishti cleared! Target aura is now 100% safe.", "emerald");
+        pushLog("Dishti poyindi! Target aura ippudu 100% safe.", "emerald");
       }, 1900)
     );
   };
@@ -655,7 +655,7 @@ export function ChethabadiStudio() {
                   }`}
                 >
                   <div className="font-mono text-sm font-black tracking-[0.18em] sm:text-base">
-                    {status === "blessed" ? "SAFE & BLESSED" : "CHETHABADI DONE"}
+                    {status === "blessed" ? "SAFE GA UNNAV" : "CHETHABADI DONE"}
                   </div>
                 </div>
               )}
@@ -680,8 +680,8 @@ export function ChethabadiStudio() {
                       }`}
                     >
                       {sequence === "dishti"
-                        ? "Removing Dishti…"
-                        : "Performing Chethabadi…"}
+                        ? "Dishti teestunnam…"
+                        : "Chethabadi jarugutundi…"}
                     </div>
                     <p className="mt-1.5 text-sm font-extrabold text-amber-100 sm:text-base">
                       {activeChantText}
@@ -706,7 +706,7 @@ export function ChethabadiStudio() {
               {isDraggingFile && (
                 <div className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center bg-zinc-950/85 text-center">
                   <div className="rounded-2xl border-2 border-dashed border-amber-400 px-7 py-5 text-lg font-extrabold text-amber-200">
-                    Drop target photo onto the altar!
+                    Target photo ikkada padeyi bey!
                   </div>
                 </div>
               )}
@@ -722,8 +722,8 @@ export function ChethabadiStudio() {
             <div className="mt-3.5 rounded-2xl border border-amber-500/20 bg-zinc-950/85 px-4 py-3 text-center">
               <div className="font-mono text-[10px] font-bold tracking-[0.24em] text-amber-400/85 uppercase">
                 {status === "blessed"
-                  ? "Protected Status"
-                  : "Active Harmless Curse"}
+                  ? "Safe Status"
+                  : "Active Harmless Shaapam"}
               </div>
               <p className="mt-1 text-sm font-extrabold text-amber-50 sm:text-base">
                 {status === "blessed"
@@ -741,7 +741,7 @@ export function ChethabadiStudio() {
               className="group inline-flex flex-1 cursor-pointer items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 px-6 py-4 text-base font-black tracking-wide text-white shadow-[0_12px_32px_-8px_rgba(220,38,38,0.7)] transition hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
             >
               <Flame className="h-5 w-5 transition-transform group-hover:scale-125" />
-              PERFORM CHETHABADI
+              CHETHABADI CHEY
             </button>
 
             <button
@@ -751,7 +751,7 @@ export function ChethabadiStudio() {
               className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-emerald-400/45 bg-emerald-950/60 px-5 py-4 text-sm font-extrabold text-emerald-200 transition hover:bg-emerald-900/60 active:scale-[0.98] disabled:opacity-60"
             >
               <Sparkles className="h-4 w-4" />
-              Remove Dishti
+              Dishti Teeyi
             </button>
           </div>
         </div>
@@ -780,12 +780,12 @@ export function ChethabadiStudio() {
           logs={logs}
           onUndo={() => {
             setPlacedProps((prev) => prev.slice(0, -1));
-            pushLog("Undid last ritual prop.", "amber");
+            pushLog("Last prop teesesinam.", "amber");
           }}
           onClear={() => {
             setPlacedProps([]);
             setStatus("idle");
-            pushLog("Cleared altar clean.", "amber");
+            pushLog("Altar motham clean chesinam.", "amber");
           }}
           onFullCombo={handleQuickFullRitual}
           onSprinkle={handleRandomSprinkle}

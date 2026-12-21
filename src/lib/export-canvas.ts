@@ -1,5 +1,6 @@
 import {
   AURA_FILTERS,
+  FUNNY_CURSES,
   RITUAL_PROPS,
   type AuraFilterId,
   type PlacedProp,
@@ -80,8 +81,8 @@ export async function exportChethabadiPng(opts: ExportOptions): Promise<void> {
   ctx.font = "700 22px Arial, sans-serif";
   ctx.fillText(
     opts.status === "blessed"
-      ? "DISHTI REMOVED • 100% FAKE PARODY"
-      : "DIGITAL CHETHABADI • 100% FAKE PARODY",
+      ? "DISHTI POYINDI • 100% FAKE PARODY"
+      : "TELANGANA CHETHABADI • 100% FAKE PARODY",
     W / 2,
     80
   );
@@ -199,7 +200,7 @@ export async function exportChethabadiPng(opts: ExportOptions): Promise<void> {
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(
-      opts.status === "blessed" ? "SAFE & BLESSED" : "CHETHABADI DONE",
+      opts.status === "blessed" ? "SAFE GA UNNAV" : "CHETHABADI DONE",
       0,
       2
     );
@@ -221,8 +222,8 @@ export async function exportChethabadiPng(opts: ExportOptions): Promise<void> {
   ctx.font = "800 30px Arial, sans-serif";
   const caption =
     opts.status === "blessed"
-      ? "All dishti removed! Good vibes & fast Wi-Fi restored."
-      : opts.curseText.trim() || "May their Wi-Fi buffer at 99% forever";
+      ? "Dishti motham poyindi! Good vibes & fast Wi-Fi vachesindi."
+      : opts.curseText.trim() || FUNNY_CURSES[0];
   const lines = wrapText(ctx, `“${caption}”`, W - 120).slice(0, 2);
   const startY = 928;
   lines.forEach((line, idx) => {
@@ -233,7 +234,7 @@ export async function exportChethabadiPng(opts: ExportOptions): Promise<void> {
   ctx.fillStyle = "rgba(254, 243, 199, 0.55)";
   ctx.font = "600 18px Arial, sans-serif";
   ctx.fillText(
-    "For laughs & memes only • Zero real magic • 100% browser-side",
+    "Navvulaki & memes kosame • Asalu magic ledu • 100% browser-side",
     W / 2,
     1030
   );
@@ -244,8 +245,8 @@ export async function exportChethabadiPng(opts: ExportOptions): Promise<void> {
   a.href = url;
   a.download =
     opts.status === "blessed"
-      ? "dishti-removed-meme.png"
-      : "chethabadi-meme.png";
+      ? "telangana-dishti-poyindi.png"
+      : "telangana-chethabadi-meme.png";
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

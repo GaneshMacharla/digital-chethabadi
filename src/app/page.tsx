@@ -1,19 +1,21 @@
 import { ChethabadiStudio } from "@/components/ChethabadiStudio";
 import { EmberField } from "@/components/EmberField";
+import { AdUnit } from "@/components/AdUnit";
+import Link from "next/link";
 
 const TICKER_ITEMS = [
-  "🔥 4,209 Slow Wi-Fi Routers Cursed Today",
-  "🍋 Fresh Digital Lemons Restocked",
-  "🌶️ Extra-Spicy Dishti Mode Active",
-  "⚡ Zero Actual Magic Guaranteed",
-  "🪔 100% Browser-Side Privacy",
-  "💀 Peak Telugu Cinema Drama Energy",
+  "🔥 Ivala 4,209 Slow Wi-Fi Routers ki Chethabadi",
+  "🍋 Fresh Digital Nimmakayalu Restock Ayinai",
+  "🌶️ Khammam Mirchi Dishti Mode ON",
+  "⚡ Asalu Magic Ledu — Guarantee",
+  "🪔 Photo Nee Browser Daatadu",
+  "💀 Peak Telugu Cinema Drama Energy Ra Bey",
 ];
 
 const STEPS = [
-  { num: "01", title: "Upload Target", desc: "Photo of Wi-Fi, Monday, or your friend" },
-  { num: "02", title: "Decorate Altar", desc: "Stamp lemons, chillies, pins & filters" },
-  { num: "03", title: "Cast & Download", desc: "Trigger drama & save the meme PNG" },
+  { num: "01", title: "Photo Upload Chey", desc: "Wi-Fi, traffic signal leda nee dosth photo" },
+  { num: "02", title: "Altar Decorate Chey", desc: "Nimmakaya, mirchi, soodi & filters pettu" },
+  { num: "03", title: "Chethabadi & Download", desc: "Drama start chesi meme PNG save chesko" },
 ];
 
 export default function HomePage() {
@@ -38,7 +40,7 @@ export default function HomePage() {
         <header className="mb-8 text-center">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-amber-400/35 bg-gradient-to-r from-red-950/70 via-amber-950/50 to-red-950/70 px-4 py-1.5 text-[11px] font-bold tracking-[0.2em] text-amber-300 uppercase shadow-lg shadow-red-950/50 backdrop-blur-md">
             <span>🧿</span>
-            100% Fake • 1000% Dramatic • Zero Harm
+            100% Fake • 1000% Lolli • Zero Harm
             <span>🌶️</span>
           </div>
 
@@ -46,13 +48,13 @@ export default function HomePage() {
             className="bg-gradient-to-b from-amber-100 via-amber-400 to-red-500 bg-clip-text text-4xl font-black tracking-tight text-transparent drop-shadow-[0_6px_28px_rgba(220,38,38,0.35)] sm:text-6xl"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Digital Chethabadi
+            Telangana Chethabadi
           </h1>
 
           <p className="mx-auto mt-3 max-w-2xl text-sm font-medium text-amber-100/80 sm:text-base">
-            The internet&apos;s most over-the-top meme altar. Upload any photo,
-            slap on sacred lemons &amp; spicy chillies, summon fake thunder, and
-            download a certified masterpiece.
+            Internet lo most over-the-top meme altar. Ye photo ayina upload
+            chey, nimmakayalu &amp; Khammam mirchilu pettu, fake urumulu
+            pilichi, certified kirak masterpiece download chesko.
           </p>
 
           {/* Compact 3-Step Visual Guide */}
@@ -81,6 +83,8 @@ export default function HomePage() {
           <ChethabadiStudio />
         </main>
 
+        <AdUnit />
+
         {/* Cheeky Disclaimer Footer */}
         <footer className="mt-16 border-t border-amber-500/15 pt-6 text-center text-xs text-amber-100/55">
           <div className="mx-auto mb-2 flex max-w-md items-center justify-center gap-3 text-amber-400/40">
@@ -89,12 +93,20 @@ export default function HomePage() {
             <span className="h-px flex-1 bg-amber-500/25" />
           </div>
           <p className="font-bold text-amber-200/80">
-            Parody &amp; comedy entertainment only — zero real rituals, zero
-            harm, pure meme energy.
+            Parody &amp; comedy kosame — asalu rituals levu, harm ledu, only
+            meme energy.
           </p>
           <p className="mt-1">
-            Uploaded photos never leave your browser. We don&apos;t even have a
-            backend — the spirits refused to pay for cloud hosting.
+            Mee photos mee browser daati ekkadiki povu. Backend kooda ledu —
+            dayyalu cloud bill kattanu ani cheppesinai.
+          </p>
+          <p className="mt-3">
+            <Link
+              href="/privacy"
+              className="underline decoration-amber-500/40 underline-offset-4 hover:text-amber-200"
+            >
+              Privacy Policy
+            </Link>
           </p>
         </footer>
       </div>

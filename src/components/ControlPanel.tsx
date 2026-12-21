@@ -277,7 +277,7 @@ export function ControlPanel({
             <div>
               <div className="mb-3 flex items-center justify-between gap-2">
                 <span className="text-xs font-bold text-zinc-400">
-                  Choose a harmless mild inconvenience
+                  Oka chinna harmless pareshani select chey
                 </span>
                 <button
                   type="button"
@@ -314,12 +314,12 @@ export function ControlPanel({
                 maxLength={90}
                 value={curseText}
                 onChange={(e) => onCurseChange(e.target.value)}
-                placeholder="Or write your own silly curse…"
+                placeholder="Leda nee own silly shaapam raayi…"
                 className="w-full rounded-xl border border-white/15 bg-zinc-900 px-3 py-2.5 text-sm font-semibold text-amber-50 placeholder-zinc-500 outline-none focus:border-amber-400"
               />
 
               <div className="mt-3 flex items-center justify-between text-[11px] text-zinc-500">
-                <span>Silly comedy only — keep it friendly.</span>
+                <span>Comedy kosame — friendly ga undali bey.</span>
                 <button
                   type="button"
                   onClick={onResetAll}

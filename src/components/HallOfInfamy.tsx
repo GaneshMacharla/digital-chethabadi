@@ -6,29 +6,29 @@ const INFAMY_SHOWCASE = [
   {
     sampleIdx: 0,
     tag: "#1 MOST CURSED",
-    title: "The 1-Bar Wi-Fi Router",
-    curse: "May your buffering circle spin until next Tuesday",
+    title: "1-Bar Wi-Fi Router",
+    curse: "Nee buffering circle vachhe Tuesday daaka tirugutune undali ra bey",
     stats: "14,209 pokes",
   },
   {
     sampleIdx: 1,
     tag: "PUBLIC ENEMY",
-    title: "Monday 6:00 AM Alarm",
-    curse: "May the snooze button grant an extra 30 minutes",
+    title: "Mehdipatnam Red Signal",
+    curse: "Nee timer 999 nundi 0 ki okka second lo padipovali",
     stats: "9,842 pokes",
   },
   {
     sampleIdx: 2,
     tag: "FRIDAY NIGHT",
-    title: "Production Bug at 5:59 PM",
-    curse: "May the missing semicolon finally reveal itself",
+    title: "Prod Bug at Friday 5:59 PM",
+    curse: "Daakkunna semicolon ippatikaina bayataki raavali bey",
     stats: "7,510 pokes",
   },
   {
     sampleIdx: 3,
     tag: "2 AM SPECIAL",
-    title: "Single Ear Mosquito",
-    curse: "May you miss the clap by exactly 2 inches",
+    title: "Chevi Daggara Doma",
+    curse: "Chappatlu kottinappudu 2 inch tho tappinchukovaddu",
     stats: "11,337 pokes",
   },
 ];
@@ -49,11 +49,11 @@ export function HallOfInfamy({ onSelect }: HallOfInfamyProps) {
             className="mt-1 text-xl font-black text-amber-100 sm:text-2xl"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Most Cursed Everyday Villains
+            Hyderabad&apos;s Most Cursed Villains
           </h2>
         </div>
         <span className="text-xs font-medium text-zinc-400">
-          Click any villain to load it onto the altar
+          Ye villain ni click chesina altar meediki vastadu
         </span>
       </div>
 
@@ -92,7 +92,7 @@ export function HallOfInfamy({ onSelect }: HallOfInfamyProps) {
                 <div className="mt-3 flex items-center justify-between text-[11px] font-bold">
                   <span className="text-red-400">{card.stats}</span>
                   <span className="text-amber-300 transition group-hover:translate-x-0.5">
-                    Load →
+                    Load chey →
                   </span>
                 </div>
               </div>
